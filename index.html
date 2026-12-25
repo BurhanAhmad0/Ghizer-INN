@@ -88,11 +88,11 @@
       else if (checkin.value && checkout.value <= checkin.value) showError(checkout, 'Check-out must be after check-in.', '#checkout-error');
       if (!valid) { form.querySelector('.invalid').focus(); return; }
       const status = document.querySelector('#form-status');
-      if (!/^\d{8,15}$/.test(WHATSAPP_NUMBER)) { status.textContent = 'Setup needed: add the property’s WhatsApp number in index.html to enable this inquiry link.'; status.classList.add('is-error'); return; }
       const data = new FormData(form);
       const message = `Hello Ghizer Inn, I’d like to ask about a stay.\n\nName: ${data.get('name').trim()}\nCheck-in: ${data.get('checkin')}\nCheck-out: ${data.get('checkout')}\nGuests: ${data.get('guests')}\nRoom preference: ${data.get('room')}\n${data.get('notes').trim() ? `Note: ${data.get('notes').trim()}\n` : ''}\nCould you please confirm availability and rates?`;
-      status.textContent = 'Opening WhatsApp with your inquiry…'; status.classList.remove('is-error');
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      status.textContent = WHATSAPP_NUMBER ? 'Opening WhatsApp with your inquiry…' : 'Choose Ghizer Inn’s contact in WhatsApp to send your inquiry.'; status.classList.remove('is-error');
+      const destination = /^\d{8,15}$/.test(WHATSAPP_NUMBER) ? `https://wa.me/${WHATSAPP_NUMBER}` : 'https://wa.me/';
+      window.open(`${destination}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
   </script>
 </body>
